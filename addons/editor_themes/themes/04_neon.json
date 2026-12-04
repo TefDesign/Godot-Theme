@@ -26,5 +26,18 @@
 		"current_line_color": "#1f1530",
 		"selection_color": "#ff4fd840",
 		"caret_color": "#ff4fd8"
+	},
+	"preview_environment": {
+		"sky_color": "#3d1f5c",
+		"ground_color": "#120a1c"
+	},
+	"viewport_3d": {
+		"primary_grid_color": "#ff4fd880",
+		"secondary_grid_color": "#4ff0ff40"
+	},
+	"viewport_2d": {
+		"grid_color": "#b98cff26",
+		"guides_color": "#4ff0ff",
+		"viewport_border_color": "#ff4fd866"
 	}
 }

@@ -7,6 +7,7 @@ extends VBoxContainer
 signal finished(saved_theme: Dictionary)
 
 const ThemeManager := preload("res://addons/editor_themes/theme_manager.gd")
+const PreviewEnvironment := preload("res://addons/editor_themes/preview_environment.gd")
 const ThemeLibrary := preload("res://addons/editor_themes/theme_library.gd")
 const ThemePreview := preload("res://addons/editor_themes/ui/theme_preview.gd")
 const Style := preload("res://addons/editor_themes/ui/style.gd")
@@ -14,6 +15,9 @@ const Style := preload("res://addons/editor_themes/ui/style.gd")
 const SECTION_TITLES := {
 	"interface": "Interface",
 	"code": "Éditeur de code",
+	"preview_environment": "Vue 3D : ciel et sol",
+	"viewport_3d": "Vue 3D : grille",
+	"viewport_2d": "Vue 2D",
 }
 ## [clé, libellé, type, (min, max, pas pour les nombres)]
 const FIELDS := {
@@ -43,6 +47,20 @@ const FIELDS := {
 		["symbol_color", "Symboles", "color"],
 		["comment_color", "Commentaires", "color"],
 		["doc_comment_color", "Commentaires de doc", "color"],
+	],
+	# Couleurs opaques : Godot ignore la transparence du ciel et du sol.
+	"preview_environment": [
+		["sky_color", "Ciel", "opaque"],
+		["ground_color", "Sol", "opaque"],
+	],
+	"viewport_3d": [
+		["primary_grid_color", "Grille principale", "color"],
+		["secondary_grid_color", "Grille secondaire", "color"],
+	],
+	"viewport_2d": [
+		["grid_color", "Grille", "color"],
+		["guides_color", "Guides", "color"],
+		["viewport_border_color", "Bordure du viewport", "color"],
 	],
 }
 const PREVIEW_DELAY := 0.25
@@ -233,18 +251,18 @@ func _build_section(section: String) -> void:
 		label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		grid.add_child(label)
 		var current = values.get(key, _current_setting(section, key))
-		if field[2] == "color":
-			grid.add_child(_make_color_picker(current, section, key))
+		if field[2] in ["color", "opaque"]:
+			grid.add_child(_make_color_picker(current, section, key, field[2] == "color"))
 		else:
 			grid.add_child(_make_slider(field, float(current), section, key))
 		# Le thème contient toujours toutes les valeurs affichées.
 		values[key] = current if current is String else ThemeManager.serialize(current)
 
 
-func _make_color_picker(current: Variant, section: String, key: String) -> ColorPickerButton:
+func _make_color_picker(current: Variant, section: String, key: String, with_alpha: bool) -> ColorPickerButton:
 	var picker := ColorPickerButton.new()
 	picker.custom_minimum_size = Vector2(64, 24)
-	picker.edit_alpha = true
+	picker.edit_alpha = with_alpha
 	picker.color = current if current is Color else Color.from_string(str(current), Color.MAGENTA)
 	picker.color_changed.connect(func(color: Color) -> void: _set_value(section, key, color))
 	return picker
@@ -300,6 +318,8 @@ func _update_header_icon(header: Button) -> void:
 
 
 func _current_setting(section: String, key: String) -> Variant:
+	if section == ThemeManager.PREVIEW_SECTION:
+		return PreviewEnvironment.get_colors().get(key, PreviewEnvironment.DEFAULTS[key])
 	var path: String = ThemeManager.SECTIONS[section] + key
 	var settings := EditorInterface.get_editor_settings()
 	return settings.get_setting(path) if settings.has_setting(path) else Color.MAGENTA
