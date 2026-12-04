@@ -1,3 +1,9 @@
 .godot/
 *.import
 .DS_Store
+
+# Claude Code working notes (local only)
+CLAUDE.md
+
+# Asset Store upload files (local only)
+docs/store/
