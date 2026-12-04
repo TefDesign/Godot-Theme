@@ -1,0 +1,30 @@
+{
+	"name": "Néon",
+	"interface": {
+		"base_color": "#1a1226",
+		"accent_color": "#ff4fd8",
+		"contrast": 0.35,
+		"corner_radius": 6,
+		"icon_saturation": 2.4
+	},
+	"code": {
+		"background_color": "#140d1f",
+		"text_color": "#f0e6ff",
+		"line_number_color": "#5a4a78",
+		"keyword_color": "#ff4fd8",
+		"control_flow_keyword_color": "#ff2e97",
+		"base_type_color": "#b98cff",
+		"engine_type_color": "#72f1b8",
+		"user_type_color": "#ffb3f0",
+		"comment_color": "#6b5a8a",
+		"doc_comment_color": "#8270a8",
+		"string_color": "#4ff0ff",
+		"number_color": "#ff8b39",
+		"symbol_color": "#f97e72",
+		"function_color": "#fede5d",
+		"member_variable_color": "#e0d0ff",
+		"current_line_color": "#1f1530",
+		"selection_color": "#ff4fd840",
+		"caret_color": "#ff4fd8"
+	}
+}

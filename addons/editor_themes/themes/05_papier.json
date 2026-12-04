@@ -1,0 +1,30 @@
+{
+	"name": "Papier",
+	"interface": {
+		"base_color": "#f4efe4",
+		"accent_color": "#2a5db0",
+		"contrast": 0.15,
+		"corner_radius": 4,
+		"icon_saturation": 2.0
+	},
+	"code": {
+		"background_color": "#fbf8f1",
+		"text_color": "#2b2b2b",
+		"line_number_color": "#a8a091",
+		"keyword_color": "#2a5db0",
+		"control_flow_keyword_color": "#a8326e",
+		"base_type_color": "#1f7a8c",
+		"engine_type_color": "#0e6e6e",
+		"user_type_color": "#8a5a00",
+		"comment_color": "#9a9284",
+		"doc_comment_color": "#857d70",
+		"string_color": "#3d7a3a",
+		"number_color": "#b5452a",
+		"symbol_color": "#555555",
+		"function_color": "#6b4fbb",
+		"member_variable_color": "#4a4a4a",
+		"current_line_color": "#efe9dc",
+		"selection_color": "#2a5db033",
+		"caret_color": "#2a5db0"
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"name": "Braise",
+	"interface": {
+		"base_color": "#24201e",
+		"accent_color": "#ff8a3d",
+		"contrast": 0.25,
+		"corner_radius": 4,
+		"icon_saturation": 2.0
+	},
+	"code": {
+		"background_color": "#1c1917",
+		"text_color": "#e8ddd4",
+		"line_number_color": "#5c5049",
+		"keyword_color": "#ff9e64",
+		"control_flow_keyword_color": "#ff6b4a",
+		"base_type_color": "#f2a65a",
+		"engine_type_color": "#ffb86c",
+		"user_type_color": "#f2cc8f",
+		"comment_color": "#6e625a",
+		"doc_comment_color": "#857769",
+		"string_color": "#e6c07b",
+		"number_color": "#f7768e",
+		"symbol_color": "#d4b8a8",
+		"function_color": "#ffd28a",
+		"member_variable_color": "#e8ddd4",
+		"current_line_color": "#26211e",
+		"selection_color": "#ff8a3d40",
+		"caret_color": "#ff8a3d"
+	}
+}

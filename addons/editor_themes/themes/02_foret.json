@@ -1,0 +1,30 @@
+{
+	"name": "Forêt",
+	"interface": {
+		"base_color": "#1c2420",
+		"accent_color": "#8fbf6a",
+		"contrast": 0.2,
+		"corner_radius": 3,
+		"icon_saturation": 1.6
+	},
+	"code": {
+		"background_color": "#161d19",
+		"text_color": "#d8e2d0",
+		"line_number_color": "#4d5e52",
+		"keyword_color": "#e6b450",
+		"control_flow_keyword_color": "#f28b54",
+		"base_type_color": "#7fc8a9",
+		"engine_type_color": "#8fbf6a",
+		"user_type_color": "#b5d99c",
+		"comment_color": "#5f7366",
+		"doc_comment_color": "#74897b",
+		"string_color": "#b8d4a0",
+		"number_color": "#d4a373",
+		"symbol_color": "#a3c4a8",
+		"function_color": "#f2d98d",
+		"member_variable_color": "#c9d6c0",
+		"current_line_color": "#1f2a24",
+		"selection_color": "#8fbf6a40",
+		"caret_color": "#8fbf6a"
+	}
+}

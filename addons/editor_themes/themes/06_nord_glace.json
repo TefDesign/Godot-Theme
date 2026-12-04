@@ -1,0 +1,30 @@
+{
+	"name": "Nord glacé",
+	"interface": {
+		"base_color": "#2b303b",
+		"accent_color": "#88c0d0",
+		"contrast": 0.15,
+		"corner_radius": 4,
+		"icon_saturation": 1.4
+	},
+	"code": {
+		"background_color": "#2e3440",
+		"text_color": "#d8dee9",
+		"line_number_color": "#4c566a",
+		"keyword_color": "#81a1c1",
+		"control_flow_keyword_color": "#b48ead",
+		"base_type_color": "#8fbcbb",
+		"engine_type_color": "#88c0d0",
+		"user_type_color": "#ebcb8b",
+		"comment_color": "#616e88",
+		"doc_comment_color": "#6d7a94",
+		"string_color": "#a3be8c",
+		"number_color": "#d08770",
+		"symbol_color": "#81a1c1",
+		"function_color": "#88c0d0",
+		"member_variable_color": "#d8dee9",
+		"current_line_color": "#3b4252",
+		"selection_color": "#88c0d040",
+		"caret_color": "#d8dee9"
+	}
+}

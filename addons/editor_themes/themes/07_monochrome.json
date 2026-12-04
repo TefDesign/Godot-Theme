@@ -1,0 +1,30 @@
+{
+	"name": "Monochrome",
+	"interface": {
+		"base_color": "#121212",
+		"accent_color": "#ffffff",
+		"contrast": 0.3,
+		"corner_radius": 0,
+		"icon_saturation": 0.0
+	},
+	"code": {
+		"background_color": "#0c0c0c",
+		"text_color": "#e0e0e0",
+		"line_number_color": "#555555",
+		"keyword_color": "#ffffff",
+		"control_flow_keyword_color": "#ffffff",
+		"base_type_color": "#cfcfcf",
+		"engine_type_color": "#cfcfcf",
+		"user_type_color": "#e8e8e8",
+		"comment_color": "#5e5e5e",
+		"doc_comment_color": "#757575",
+		"string_color": "#9e9e9e",
+		"number_color": "#bdbdbd",
+		"symbol_color": "#8a8a8a",
+		"function_color": "#f5f5f5",
+		"member_variable_color": "#d0d0d0",
+		"current_line_color": "#1a1a1a",
+		"selection_color": "#ffffff30",
+		"caret_color": "#ffffff"
+	}
+}
