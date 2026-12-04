@@ -1,0 +1,13 @@
+; Projet de test du plugin Editor Themes.
+; Pour l'installer ailleurs, copier uniquement addons/editor_themes/.
+
+config_version=5
+
+[application]
+
+config/name="Godot Theme"
+config/features=PackedStringArray("4.7")
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/editor_themes/plugin.cfg")
