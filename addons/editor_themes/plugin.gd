@@ -5,7 +5,8 @@ var _dock: Control
 
 
 func _enter_tree() -> void:
-	_dock = preload("res://addons/editor_themes/ui/theme_dock.tscn").instantiate()
+	_dock = preload("res://addons/editor_themes/ui/theme_dock.gd").new()
+	_dock.name = "Thèmes"
 	add_control_to_dock(DOCK_SLOT_RIGHT_UL, _dock)
 
 

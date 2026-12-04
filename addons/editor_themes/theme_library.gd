@@ -31,7 +31,7 @@ static func list_user() -> Array[Dictionary]:
 ## Enregistre un thème personnalisé. Renvoie le chemin du fichier.
 static func save_user(theme: Dictionary) -> String:
 	var clean := _strip_internal(theme)
-	var path := user_dir().path_join(_slugify(clean.name) + ".json")
+	var path := user_dir().path_join(file_name_for(clean.name))
 	var err := write_json(path, clean)
 	if err != OK:
 		push_error("Editor Themes : impossible d'enregistrer « %s » (%s)." % [path, error_string(err)])
@@ -43,7 +43,7 @@ static func delete_user(theme: Dictionary) -> void:
 	if theme.get("builtin", false):
 		push_error("Editor Themes : un thème intégré ne peut pas être supprimé.")
 		return
-	var path := user_dir().path_join(theme.get("file", _slugify(theme.get("name", "")) + ".json"))
+	var path := user_dir().path_join(theme.get("file", file_name_for(theme.get("name", ""))))
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
 
@@ -106,6 +106,7 @@ static func _strip_internal(theme: Dictionary) -> Dictionary:
 	return clean
 
 
-static func _slugify(theme_name: String) -> String:
+## Nom du fichier JSON d'un thème personnel.
+static func file_name_for(theme_name: String) -> String:
 	var slug := theme_name.strip_edges().to_lower().validate_filename().replace(" ", "_")
-	return slug if not slug.is_empty() else "theme"
+	return (slug if not slug.is_empty() else "theme") + ".json"
